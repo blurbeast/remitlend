@@ -1,9 +1,8 @@
 // SPDX-License-Identifier: SEE LICENSE IN LICENSE
-pragma solidity 0.8.24;
+pragma solidity ^0.8.24;
 
 import { ERC721 } from "@openzeppelin/contracts/token/ERC721/ERC721.sol";
 import { AccessControl } from "@openzeppelin/contracts/access/AccessControl.sol";
-import "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 import { Pausable } from "@openzeppelin/contracts/utils/Pausable.sol";
 
 /**
@@ -145,9 +144,9 @@ contract SoulboundProofToken is ERC721, AccessControl, Pausable {
     }
     
     // Soulbound: Override transfer functions
-    function _transfer(address, address, uint256) internal pure override {
-        revert SoulboundTokenTransferNotAllowed();
-    }
+    // function _transfer(address from, address to, uint256 tokenId) internal virtual override {
+    //     revert SoulboundTokenTransferNotAllowed();
+    // }
     
     function approve(address, uint256) public pure override {
         revert SoulboundTokenTransferNotAllowed();
